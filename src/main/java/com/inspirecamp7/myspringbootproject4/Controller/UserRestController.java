@@ -4,10 +4,9 @@ import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
 import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 // @Controller + @ResponseBody = @RestController
 @RestController
@@ -23,9 +22,24 @@ public class UserRestController {
 //        this.userRepository = userRepository;
 //    }
 
+    // User 등록
     @PostMapping
     public UserEntity create(@RequestBody UserEntity user){
-
+//        UserEntity savedUser = userRepository.save(user);
+//        return savedUser;
+        return userRepository.save(user);
     }
+
+    // User 목록 조회
+    // 여러개 담겨야하니까 List
+    @GetMapping
+    public List<UserEntity> getUsers(){
+//        List<UserEntity> userEntityList = userRepository.findAll();
+//        return userEntityList;
+        return userRepository.findAll();
+    }
+
+    // User 수정
+
 
 }
