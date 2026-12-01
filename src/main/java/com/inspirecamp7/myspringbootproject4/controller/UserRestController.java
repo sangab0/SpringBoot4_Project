@@ -1,4 +1,4 @@
-package com.inspirecamp7.myspringbootproject4.Controller;
+package com.inspirecamp7.myspringbootproject4.controller;
 
 import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
 import com.inspirecamp7.myspringbootproject4.exception.BusinessException;
