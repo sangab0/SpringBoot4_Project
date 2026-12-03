@@ -22,4 +22,9 @@ public class Student {
 
     @Column(unique = true, nullable = false)
     private String studentNumber;
+
+    @OneToOne(fetch = FetchType.LAZY,
+    mappedBy = "student",  // 이건 FK의 변수를 적어주면 됨
+    cascade = CascadeType.ALL)
+    private StudentDetail studentDetail;
 }
