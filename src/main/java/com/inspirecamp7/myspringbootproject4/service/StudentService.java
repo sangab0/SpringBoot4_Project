@@ -54,7 +54,7 @@ public class StudentService {
 
     @Transactional
     public StudentDTO.Response createStudent(StudentDTO.Request request) {
-        // Validate student number is not already in use ( 학번 중복 체크 )
+        // Validate studentEntity number is not already in use ( 학번 중복 체크 )
         if (studentRepository.existsByStudentNumber(request.getStudentNumber())) {
             throw new BusinessException(ErrorCode.STUDENT_NUMBER_DUPLICATE,
                     request.getStudentNumber());
@@ -72,28 +72,28 @@ public class StudentService {
                     request.getDetailRequest().getPhoneNumber());
         }
 
-        // Create student 엔티티 생성
-        Student student = Student.builder()
+        // Create studentEntity 엔티티 생성
+        Student studentEntity = Student.builder()
                 .name(request.getName())  //이름
                 .studentNumber(request.getStudentNumber())  //학번
                 .build();
 
         // Create StudentDetail 엔티티 생성
         if (request.getDetailRequest() != null) {
-            StudentDetail studentDetail = StudentDetail.builder()
+            StudentDetail studentDetailEntity = StudentDetail.builder()
                     .address(request.getDetailRequest().getAddress()) //주소
                     .phoneNumber(request.getDetailRequest().getPhoneNumber()) //전화번호
                     .email(request.getDetailRequest().getEmail()) //이메일
                     .dateOfBirth(request.getDetailRequest().getDateOfBirth()) //생년월일
                     //생성하는 StudentDetail과 연관된 Student 엔티티 객체를 저장
-                    .student(student)
+                    .student(studentEntity)
                     .build();
             //양방향 연관관계이므로 Student와 연관된 StduentDetail 엔티티 객체를 저장
-            student.setStudentDetail(studentDetail);
+            studentEntity.setStudentDetail(studentDetailEntity);
         }
 
         // Student와 StudentDetail의 라이프사이클이 동일하므로 Student만 저장합
-        Student savedStudent = studentRepository.save(student);
+        Student savedStudent = studentRepository.save(studentEntity);
         // Student를 StudentDTO.Response 로 변환
         return StudentDTO.Response.fromEntity(savedStudent);
     }
@@ -114,7 +114,7 @@ public class StudentService {
                     request.getStudentNumber());
         }
 
-        // Update student basic info
+        // Update student basic info ( 이름과 학번 )
         student.setName(request.getName());
         student.setStudentNumber(request.getStudentNumber());
 
@@ -126,7 +126,7 @@ public class StudentService {
             // 중복 검사를 먼저 수행한다.
             // 검사용 조회 쿼리가 실행되면 영속성 컨텍스트가 flush 되는데,
             // 값이 채워지지 않은 StudentDetail 을 먼저 연결해 두면
-            // address 등 NOT NULL 컬럼에 null 이 들어가 제약조건 위반이 발생한다.
+            // phonenumber 등 NOT NULL 컬럼에 null 이 들어가 제약조건 위반이 발생한다.
             // Validate email is not already in use (if changing)
             if (isEmailChangingAndExists(studentDetail, request.getDetailRequest())) {
                 throw new BusinessException(ErrorCode.EMAIL_DUPLICATE,
@@ -139,7 +139,7 @@ public class StudentService {
                         request.getDetailRequest().getPhoneNumber());
             }
 
-            // Create new detail if not exists ( 저장된 StudentDetail 정보가 없을 경우 )
+            // Create new detail if not exists ( 저장된 StudentDetail 정보가 없을 경우에만 StduentDetail 엔티티를 생성함 )
             if (studentDetail == null) {
                 // 새로운 StudentDetail 객체생성
                 studentDetail = new StudentDetail();
@@ -162,7 +162,7 @@ public class StudentService {
     }
 
     @Transactional
-    public StudentDTO.Response updateStudent_org(Long id, StudentDTO.Request request) {
+    public StudentDTO.Response updateStudent_error_version(Long id, StudentDTO.Request request) {
         // Find the student
         Student student = studentRepository.findById(id)
                 .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND,
@@ -248,17 +248,30 @@ public class StudentService {
 
     private boolean isEmailChangingAndExists(StudentDetail currentDetail,
                                              StudentDTO.StudentDetailDTO newDetail) {
+
+        //상세정보가 아직 없는 경우 currentDetail 은 null 이다
+        String currentEmail = currentDetail == null ? null : currentDetail.getEmail();
         return newDetail.getEmail() != null &&
                 !newDetail.getEmail().isEmpty() &&
-                (currentDetail.getEmail() == null ||
-                        !currentDetail.getEmail().equals(newDetail.getEmail())) &&
+                (currentEmail == null || !currentEmail.equals(newDetail.getEmail())) &&
                 studentDetailRepository.existsByEmail(newDetail.getEmail());
+
+//        return newDetail.getEmail() != null &&
+//                !newDetail.getEmail().isEmpty() &&
+//                (currentDetail.getEmail() == null ||
+//                        !currentDetail.getEmail().equals(newDetail.getEmail())) &&
+//                studentDetailRepository.existsByEmail(newDetail.getEmail());
     }
 
     private boolean isPhoneNumberChangingAndExists(StudentDetail currentDetail,
                                                    StudentDTO.StudentDetailDTO newDetail) {
-        return (currentDetail.getPhoneNumber() == null ||
-                !currentDetail.getPhoneNumber().equals(newDetail.getPhoneNumber())) &&
+        String currentPhoneNumber = currentDetail == null ? null : currentDetail.getPhoneNumber();
+        return (currentPhoneNumber == null ||
+                !currentPhoneNumber.equals(newDetail.getPhoneNumber())) &&
                 studentDetailRepository.existsByPhoneNumber(newDetail.getPhoneNumber());
+
+//        return (currentDetail.getPhoneNumber() == null ||
+//                !currentDetail.getPhoneNumber().equals(newDetail.getPhoneNumber())) &&
+//                studentDetailRepository.existsByPhoneNumber(newDetail.getPhoneNumber());
     }
 }
