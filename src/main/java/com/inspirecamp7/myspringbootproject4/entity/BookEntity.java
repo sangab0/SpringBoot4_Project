@@ -3,23 +3,20 @@ package com.inspirecamp7.myspringbootproject4.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDate;
 
 /**
  * 과제!
  * [제출2-2] BookRestController + Entity + Repository
- * [제출2-3] RestController + Service + Entity + Repository
  */
 @Entity
 @Table(name = "books")
 @Getter
 @Setter
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
-public class Book {
+public class BookEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

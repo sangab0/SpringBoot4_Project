@@ -66,8 +66,6 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> {
                     //"/api/users/welcome" 경로는 인증 필요 없음
                     auth.requestMatchers("/api/users/welcome","/api/userinfos/new").permitAll()
-                            // [제출2-3] 도서 관리 API 테스트를 위해 인증 없이 접근 허용
-                            .requestMatchers("/api/books", "/api/books/**").permitAll()
                             //"/api/users/**" 경로는 인증을 해야만 접근 가능함
                             .requestMatchers("/api/users/**").authenticated();
                 })
