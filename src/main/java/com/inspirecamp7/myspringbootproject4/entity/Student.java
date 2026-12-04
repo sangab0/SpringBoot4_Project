@@ -1,5 +1,6 @@
 package com.inspirecamp7.myspringbootproject4.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -24,7 +25,8 @@ public class Student {
     private String studentNumber;
 
     @OneToOne(fetch = FetchType.LAZY,
-    mappedBy = "student",  // 이건 FK의 변수를 적어주면 됨
-    cascade = CascadeType.ALL)
+            mappedBy = "student",
+            cascade = CascadeType.ALL)
     private StudentDetail studentDetail;
+
 }
