@@ -1,6 +1,6 @@
 package com.inspirecamp7.myspringbootproject4.controller;
 
-import com.inspirecamp7.myspringbootproject4.entity.BookEntity;
+import com.inspirecamp7.myspringbootproject4.entity.Book;
 import com.inspirecamp7.myspringbootproject4.exception.BusinessException;
 import com.inspirecamp7.myspringbootproject4.repository.BookRepository;
 import jakarta.validation.Valid;
@@ -16,7 +16,8 @@ import java.util.Optional;
  * 과제!
  * [제출2-2] BookRestController + Entity + Repository
  */
-@RestController
+// BookController와의 API 경로 중복을 방지하기 위해 비활성화함!
+//@RestController
 @RequestMapping("/api/books")
 @RequiredArgsConstructor
 public class BookRestController {
@@ -24,21 +25,21 @@ public class BookRestController {
 
     // 새 도서 등록
     @PostMapping
-    public BookEntity createBook(@RequestBody BookEntity bookEntity){
+    public Book createBook(@RequestBody Book bookEntity){
         return bookRepository.save(bookEntity);
     }
 
     // 모든 도서 조회
     @GetMapping
-    public List<BookEntity> getBooks() {
+    public List<Book> getBooks() {
         return bookRepository.findAll();
     }
 
     // ID로 특정 도서 조회
     @GetMapping("/{id}")
-    public ResponseEntity<BookEntity> getBookById(@PathVariable Long id) {
+    public ResponseEntity<Book> getBookById(@PathVariable Long id) {
 
-        Optional<BookEntity> optionalBook = bookRepository.findById(id);
+        Optional<Book> optionalBook = bookRepository.findById(id);
 
         return optionalBook
                 // 도서가 있으면 객체를 본문에 담아 200으로 반환
@@ -49,7 +50,7 @@ public class BookRestController {
 
     // ISBN으로 도서 조회
     @GetMapping("/isbn/{isbn}/")
-    public BookEntity getBookByIsbn(@PathVariable String isbn) {
+    public Book getBookByIsbn(@PathVariable String isbn) {
 
         return bookRepository.findByIsbn(isbn)
                 .orElseThrow(() ->
@@ -58,10 +59,10 @@ public class BookRestController {
 
     // 도서 정보 수정
     @PutMapping("/{id}")
-    public BookEntity updateBook(
+    public Book updateBook(
             @PathVariable Long id,
-            @Valid @RequestBody BookEntity bookDetail) {
-        BookEntity book = bookRepository.findById(id)
+            @Valid @RequestBody Book bookDetail) {
+        Book book = bookRepository.findById(id)
                 .orElseThrow(() ->
                         new BusinessException("Book Not Found", HttpStatus.NOT_FOUND));
 
@@ -78,7 +79,7 @@ public class BookRestController {
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteBook(@PathVariable Long id) {
 
-        BookEntity book = bookRepository.findById(id)
+        Book book = bookRepository.findById(id)
                 .orElseThrow(() ->
                         new BusinessException("Book Not Found", HttpStatus.NOT_FOUND));
 
