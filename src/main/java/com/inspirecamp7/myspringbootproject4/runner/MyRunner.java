@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
@@ -17,6 +18,7 @@ import java.util.function.Consumer;
 
 @Component
 @Order(2)
+@Profile("prod")
 public class MyRunner implements ApplicationRunner {
     @Value("${myboot.name}")
     String myBootName;
@@ -66,7 +68,7 @@ public class MyRunner implements ApplicationRunner {
         });
         //java.lang.Iterable 의 default void forEach(Consumer<? super T> action)
         //함수형 인터페이스 Consumer의 추상 메서드 void accept(T t)
-        //Consumer 인터페이스의 accept() 메서드를 람다식으로 표현
+        //Consumer 인터페이스의 void accept(T t) 메서드를 람다식으로 표현
         //2.단계 - 람다표현식
         optionNames.forEach(optionName -> System.out.println(optionName));
 
