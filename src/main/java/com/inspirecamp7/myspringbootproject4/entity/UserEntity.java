@@ -10,8 +10,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users")
-@Getter
-@Setter
+@Getter @Setter
 @DynamicUpdate
 public class UserEntity {
     @Id
@@ -24,8 +23,8 @@ public class UserEntity {
     @Column(unique = true, nullable= false)
     private String email;
 
-    @Column(unique = true, nullable= false)
+    @Column(nullable = false, updatable = false)
     @CreationTimestamp
-    private LocalDateTime createAt;
+    private LocalDateTime createdAt;
 
 }

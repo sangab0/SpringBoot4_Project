@@ -14,13 +14,12 @@ import java.util.List;
 @RequestMapping("/api/students")
 @RequiredArgsConstructor
 public class StudentController {
-
-    public final StudentService studentService;
+    private final StudentService studentService;
 
     @PostMapping
-    public ResponseEntity<StudentDTO.Response> createStudent(@Valid @RequestBody StudentDTO.Request request){
+    public ResponseEntity<StudentDTO.Response> createStudent(@Valid @RequestBody StudentDTO.Request request) {
         StudentDTO.Response createdStudent = studentService.createStudent(request);
-        // HttpStatus.CREATED - 201
+        //HttpStatus.CREATED - 201
         return new ResponseEntity<>(createdStudent, HttpStatus.CREATED);
     }
 
@@ -53,6 +52,8 @@ public class StudentController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteStudent(@PathVariable Long id) {
         studentService.deleteStudent(id);
+        //noContent() - 204
         return ResponseEntity.noContent().build();
     }
+
 }

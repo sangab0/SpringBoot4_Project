@@ -86,46 +86,46 @@ public class DataInitRunner implements CommandLineRunner {
 
         // Computer Science students
         Student student1 = createStudentWithDetail(
-                "Alice Johnson", "CS001", cs,
+                "Alice Johnson", "CS001",cs,
                 "123 Tech Street", "010-1234-5678", "alice@example.com",
                 LocalDate.of(1998, 3, 15)
         );
 
         Student student2 = createStudentWithDetail(
-                "Bob Smith", "CS002", cs,
+                "Bob Smith", "CS002",cs,
                 "456 Code Avenue", "010-2345-6789", "bob@example.com",
                 LocalDate.of(1997, 7, 22)
         );
 
         // Electrical Engineering students
         Student student3 = createStudentWithDetail(
-                "Charlie Brown", "EE001", ee,
+                "Charlie Brown", "EE001",ee,
                 "789 Circuit Lane", "010-3456-7890", "charlie@example.com",
                 LocalDate.of(1999, 11, 8)
         );
 
         Student student4 = createStudentWithDetail(
-                "Diana Wilson", "EE002", ee,
+                "Diana Wilson", "EE002",ee,
                 "321 Power Street", "010-4567-8901", "diana@example.com",
                 LocalDate.of(1998, 5, 30)
         );
 
         // Mechanical Engineering students
         Student student5 = createStudentWithDetail(
-                "Edward Davis", "ME001", me,
+                "Edward Davis", "ME001",me,
                 "654 Engine Road", "010-5678-9012", "edward@example.com",
                 LocalDate.of(1997, 12, 12)
         );
 
         // Business Administration students
         Student student6 = createStudentWithDetail(
-                "Fiona Garcia", "BA001", ba,
+                "Fiona Garcia", "BA001",ba,
                 "987 Business Plaza", "010-6789-0123", "fiona@example.com",
                 LocalDate.of(1999, 2, 28)
         );
 
         Student student7 = createStudentWithDetail(
-                "George Martinez", "BA002", ba,
+                "George Martinez", "BA002",ba,
                 "147 Commerce Street", "010-7890-1234", "george@example.com",
                 LocalDate.of(1998, 9, 10)
         );
@@ -142,6 +142,7 @@ public class DataInitRunner implements CommandLineRunner {
                 .name("Helen Lee")
                 .studentNumber("CS003")
                 //.studentDetail(detail8)
+                .department(cs)
                 .build();
 
         //detail8.setStudent(student8);
