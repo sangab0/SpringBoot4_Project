@@ -117,6 +117,7 @@ class DepartmentControllerTest {
             given(departmentService.getDepartmentById(1L)).willReturn(csResponse());
 
             mockMvc.perform(get("/api/departments/{id}", 1L))
+                    .andDo(print())
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.id").value(1))
                     .andExpect(jsonPath("$.name").value("Computer Science"))
@@ -124,6 +125,8 @@ class DepartmentControllerTest {
                     .andExpect(jsonPath("$.students", hasSize(2)))
                     .andExpect(jsonPath("$.students[0].studentNumber").value("CS001"));
         }
+        //  Body = {"id":1,"name":"Computer Science","code":"CS","studentCount":2,
+        //  "students":[{"id":1,"name":"Alice","studentNumber":"CS001"},{"id":2,"name":"Bob","studentNumber":"CS002"}]}
 
         @Test
         @DisplayName("404 Not Found - 서비스가 RESOURCE_NOT_FOUND 예외를 던지면 에러 JSON 을 반환한다")
