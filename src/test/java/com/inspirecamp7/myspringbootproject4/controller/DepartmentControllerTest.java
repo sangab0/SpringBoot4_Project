@@ -4,6 +4,7 @@ import com.inspirecamp7.myspringbootproject4.controller.dto.DepartmentDTO;
 import com.inspirecamp7.myspringbootproject4.controller.dto.StudentDTO;
 import com.inspirecamp7.myspringbootproject4.exception.BusinessException;
 import com.inspirecamp7.myspringbootproject4.exception.ErrorCode;
+import com.inspirecamp7.myspringbootproject4.security.controller.DepartmentController;
 import com.inspirecamp7.myspringbootproject4.service.DepartmentService;
 import com.inspirecamp7.myspringbootproject4.service.StudentService;
 import org.junit.jupiter.api.DisplayName;
