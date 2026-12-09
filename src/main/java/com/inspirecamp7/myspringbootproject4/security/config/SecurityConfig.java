@@ -32,6 +32,7 @@ public class SecurityConfig {
                 .build();
     }
 
+    //UserInfoController 에서 주입 받으므로 스프링 Bean으로 등록해 주어야 함
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config)
             throws Exception {
